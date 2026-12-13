@@ -181,7 +181,7 @@ trackmate-job-application-tracker/
 ### Installation
 ```bash
 # 1. Clone the repository
-git clone https://github.com/<your-username>/trackmate-job-application-tracker.git
+git clone https://github.com/yashaswini-data/trackmate-job-application-tracker.git
 cd trackmate-job-application-tracker
 
 # 2. Install backend dependencies
