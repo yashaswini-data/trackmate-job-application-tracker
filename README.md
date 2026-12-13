@@ -120,6 +120,11 @@ trackmate-job-application-tracker/
 ├── README.md
 ├── docs/
 │   └── screenshots/
+│       ├── app/
+│       │   ├── dashboard.png
+│       │   ├── applications-list.png
+│       │   ├── add-application.png
+│       │   └── application-details.png
 │       └── code0/
 │           ├── code0-setup.jpg
 │           ├── code0-activity-1.jpg
@@ -277,16 +282,17 @@ Base URL: `http://localhost:5000/api`
 
 ## 11. Screenshots
 
-### Code0 AI Assistant & Review Sessions
-![Code0 Setup in VS Code](./docs/screenshots/code0/code0-setup.jpg)
+### Dashboard
+![TrackMate Dashboard](./docs/screenshots/app/dashboard.png)
 
-![Code0 Activity 1 – Architecture Analysis](./docs/screenshots/code0/code0-activity-1.jpg)
+### Applications List (Search, Filter & Sort)
+![Applications List](./docs/screenshots/app/applications-list.png)
 
-![Code0 Activity 2 – Backend API Review](./docs/screenshots/code0/code0-activity-2.jpg)
+### Add Application Form
+![Add Application Form](./docs/screenshots/app/add-application.png)
 
-![Code0 Activity 3 – Frontend Code Review](./docs/screenshots/code0/code0-activity-3.jpg)
-
-![Code0 Activity 4 – Final Submission Review](./docs/screenshots/code0/code0-activity-4.jpg)
+### Application Details
+![Application Details](./docs/screenshots/app/application-details.png)
 
 ---
 
@@ -296,17 +302,17 @@ Base URL: `http://localhost:5000/api`
 
 ### Checks Executed
 - **Frontend Linter (`cd client && npm run lint`):** `oxlint` passed across 18 files with **0 warnings and 0 errors**.
-- **Frontend Production Build (`cd client && npm run build`):** `vite build` succeeded in `1.54s` with 0 errors.
-- **Backend Syntax Check (`node --check`):** All backend modules (including final validation updates in `applicationController.js`) passed syntax verification.
-- **Live API & E2E Browser Workflows Verified (Phase 6):**
-  1. Creating applications via `POST /api/applications` and the React form
-  2. Retrieving single and full application lists (`GET`)
-  3. Updating application details and status (`PUT`)
-  4. Deleting records through the confirmation modal (`DELETE`)
+- **Frontend Production Build (`cd client && npm run build`):** `vite build` succeeded with 0 errors.
+- **Backend Syntax Check (`node --check`):** All backend modules passed syntax verification.
+- **Live API & E2E Browser Workflows Verified Against MongoDB Atlas:**
+  1. Creating applications via `POST /api/applications` and the React form (`201 Created`)
+  2. Retrieving single and full application lists (`GET` `200 OK`)
+  3. Updating application details and status (`PUT` `200 OK`)
+  4. Deleting records through the confirmation modal (`DELETE` `200 OK`)
   5. Searching by company/role (including regex characters like `C++`)
   6. Filtering by status and sorting by date (`newest` / `oldest`)
   7. Verifying Dashboard KPI totals and status percentage breakdowns
-  8. Testing invalid form inputs (empty required fields, invalid URLs)
+  8. Testing invalid form inputs (empty required fields, invalid URLs) and Code0 backend validation guards (`null` body, array body, unknown-only `PUT`, invalid `applicationDate`, invalid `sort` all returning `400 Bad Request`)
   9. Testing malformed MongoDB IDs (`400`) and non-existent ObjectIds (`404`)
   10. Testing missing `MONGO_URI`, invalid DB auth, and offline backend error UI recovery (`Retry`)
 
@@ -320,12 +326,22 @@ Using the **Code0 VS Code Extension (`frigga.code0`)** during development provid
 
 ## 14. Documented Code0 Activities
 
-Full details (purpose, prompts, findings, verification, and outcomes) are recorded in [CODE0_DEVELOPMENT_LOG.md](./CODE0_DEVELOPMENT_LOG.md):
+Full details (purpose, prompts, findings, independent verification, and outcomes) are recorded in [CODE0_DEVELOPMENT_LOG.md](./CODE0_DEVELOPMENT_LOG.md):
 
 1. **Activity 1 – Project Architecture Analysis:** Mapped the full MERN request lifecycle across React pages, Axios service, Express routes/controllers, Mongoose schema, and MongoDB Atlas config.
 2. **Activity 2 – Backend REST API Review:** Identified null/non-object body handling, unknown-only updates, `applicationDate` validation conflicts, invalid `sort` values, missing pagination, and missing authentication.
 3. **Activity 3 – Frontend Code Review:** Identified stale route state, missing response-shape guards, `AbortController` cancellation opportunities, invalid edit-date handling, and duplicate submission protection.
 4. **Activity 4 – Final Submission-Readiness Review:** Caught credential exposure in `server/.env.example`, validation parity gaps, missing root `README.md`, and the absence of automated test scripts.
+
+### Code0 VS Code Session Evidence
+
+| Session | Screenshot |
+| :--- | :--- |
+| **Initial Setup** | ![Code0 Setup in VS Code](./docs/screenshots/code0/code0-setup.jpg) |
+| **Activity 1 – Architecture Analysis** | ![Code0 Activity 1](./docs/screenshots/code0/code0-activity-1.jpg) |
+| **Activity 2 – Backend API Review** | ![Code0 Activity 2](./docs/screenshots/code0/code0-activity-2.jpg) |
+| **Activity 3 – Frontend Code Review** | ![Code0 Activity 3](./docs/screenshots/code0/code0-activity-3.jpg) |
+| **Activity 4 – Final Submission Review** | ![Code0 Activity 4](./docs/screenshots/code0/code0-activity-4.jpg) |
 
 ---
 

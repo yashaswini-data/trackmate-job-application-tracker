@@ -42,13 +42,13 @@ This document records the **four actual development and review activities** perf
   5. **Missing pagination:** `GET /api/applications` returns all matching records in a single query without `page` / `limit` parameters.
   6. **Missing authentication:** All `/api/applications` endpoints are open without user accounts or JWT/session protection.
 - **Independent Verification & Action Taken:**
-  - **Fixed safely in [server/controllers/applicationController.js](file:///c:/Users/yasha/OneDrive/文档/TrackMate/server/controllers/applicationController.js):**
+  - **Fixed safely in [server/controllers/applicationController.js](./server/controllers/applicationController.js):**
     - Added `isPlainObject(req.body)` validation on `POST` and `PUT`.
     - Added empty-updates guard (`Object.keys(updates).length === 0` -> `400 No valid fields provided for update`) in `updateApplication`.
     - Added explicit `validateApplicationDateField()` validation on `POST` and `PUT` to reject `null`, `""`, booleans, or unparseable dates with `400`.
     - Added `ALLOWED_SORTS` validation (`newest`, `oldest`) returning `400` for unrecognized `sort` values.
   - **Documented as Known Limitations / Future Improvements (per scope):** Missing pagination and missing authentication were intentionally not implemented at this stage and are documented in `README.md`.
-- **Outcome:** All 4 validation/edge-case fixes passed `node --check` syntax verification without altering existing API contracts; live endpoint re-verification is pending MongoDB Atlas IP whitelist refresh.
+- **Outcome:** All 4 validation/edge-case fixes passed `node --check` and live REST API tests (`400` responses verified for `null` body, array body, unknown-only `PUT`, invalid `applicationDate`, and invalid `sort`) against MongoDB Atlas without breaking existing frontend workflows.
 
 ---
 
@@ -64,10 +64,10 @@ This document records the **four actual development and review activities** perf
   4. **Invalid edit-date handling:** `toInputDate()` previously fell back to `new Date().toISOString()` on invalid dates (masking corrupted dates and using UTC instead of local calendar date for new forms), and `validateForm()` did not verify date format/parseability.
   5. **Duplicate submission protection:** Relying only on async React `isSubmitting` / `isDeleting` state left a brief window where rapid double-clicks could dispatch duplicate `POST`, `PUT`, or `DELETE` calls.
 - **Independent Verification & Action Taken:**
-  - **Fixed in [client/src/pages/EditApplication.jsx](file:///c:/Users/yasha/OneDrive/文档/TrackMate/client/src/pages/EditApplication.jsx) & [client/src/pages/ApplicationDetails.jsx](file:///c:/Users/yasha/OneDrive/文档/TrackMate/client/src/pages/ApplicationDetails.jsx):** Wrapped views with `key={id}` (and `key={application._id}` on `ApplicationForm`) so route `:id` changes always start with clean state.
-  - **Fixed in [client/src/services/api.js](file:///c:/Users/yasha/OneDrive/文档/TrackMate/client/src/services/api.js) & pages:** Added `extractApplicationsList()`, `extractApplicationItem()`, and `AbortController` `signal` cancellation (`isRequestCanceled()`).
-  - **Fixed in [client/src/services/constants.js](file:///c:/Users/yasha/OneDrive/文档/TrackMate/client/src/services/constants.js) & [client/src/components/ApplicationForm.jsx](file:///c:/Users/yasha/OneDrive/文档/TrackMate/client/src/components/ApplicationForm.jsx):** Added `getTodayLocalInputDate()`, returned `''` for invalid non-empty dates in `toInputDate()`, and added `YYYY-MM-DD` / valid-date checks in `validateForm()`.
-  - **Fixed in [AddApplication.jsx](file:///c:/Users/yasha/OneDrive/文档/TrackMate/client/src/pages/AddApplication.jsx), [EditApplication.jsx](file:///c:/Users/yasha/OneDrive/文档/TrackMate/client/src/pages/EditApplication.jsx), [ApplicationList.jsx](file:///c:/Users/yasha/OneDrive/文档/TrackMate/client/src/pages/ApplicationList.jsx), & [ApplicationDetails.jsx](file:///c:/Users/yasha/OneDrive/文档/TrackMate/client/src/pages/ApplicationDetails.jsx):** Added synchronous `useRef` submission/deletion locks.
+  - **Fixed in [client/src/pages/EditApplication.jsx](./client/src/pages/EditApplication.jsx) & [client/src/pages/ApplicationDetails.jsx](./client/src/pages/ApplicationDetails.jsx):** Wrapped views with `key={id}` (and `key={application._id}` on `ApplicationForm`) so route `:id` changes always start with clean state.
+  - **Fixed in [client/src/services/api.js](./client/src/services/api.js) & pages:** Added `extractApplicationsList()`, `extractApplicationItem()`, and `AbortController` `signal` cancellation (`isRequestCanceled()`).
+  - **Fixed in [client/src/services/constants.js](./client/src/services/constants.js) & [client/src/components/ApplicationForm.jsx](./client/src/components/ApplicationForm.jsx):** Added `getTodayLocalInputDate()`, returned `''` for invalid non-empty dates in `toInputDate()`, and added `YYYY-MM-DD` / valid-date checks in `validateForm()`.
+  - **Fixed in [AddApplication.jsx](./client/src/pages/AddApplication.jsx), [EditApplication.jsx](./client/src/pages/EditApplication.jsx), [ApplicationList.jsx](./client/src/pages/ApplicationList.jsx), & [ApplicationDetails.jsx](./client/src/pages/ApplicationDetails.jsx):** Added synchronous `useRef` submission/deletion locks.
 - **Outcome:** Re-ran `npm run lint` (`0 warnings, 0 errors`) and `npm run build` (`vite build` succeeded).
 
 ---
